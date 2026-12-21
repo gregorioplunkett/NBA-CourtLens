@@ -33,72 +33,47 @@ tab_modules, tab_metrics, tab_playbooks = st.tabs(
 with tab_modules:
     st.markdown("### Recorrido por los módulos de NBA CourtLens")
 
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown(
-            """
-            <div class="nav-card" style="height:auto;min-height:220px;cursor:default;">
-                <span class="nav-tag" style="color:#FFBA49;">PÁGINA PRINCIPAL · HUB</span>
-                <h4 style="margin:6px 0 8px 0;">🏠 Inicio &amp; Exportación de Planillas</h4>
-                <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
-                    <li>Muestra el estado de tu base local (jugadores, equipos, tiros y partidos PBP).</li>
-                    <li>En el panel <strong>Sincronizar y Exportar</strong> podés elegir cualquier jugador o equipo, guardarlo en SQLite y descargar su <strong>planilla PDF</strong> (con cancha, zonas, rival y log de tiros) o <strong>CSV</strong>.</li>
-                    <li>En el caso de equipos, el sistema trae el partido más reciente e indica explícitamente el cruce (<code>VTM @ HTM</code>) en el reporte.</li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with c2:
-        st.markdown(
-            """
-            <div class="nav-card" style="height:auto;min-height:220px;cursor:default;">
-                <span class="nav-tag" style="color:#27FB6B;">MÓDULO 01 · SHOT CHART</span>
-                <h4 style="margin:6px 0 8px 0;">🏀 Mapa de Tiros (Auto-Fetch)</h4>
-                <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
-                    <li><strong>Descarga automática:</strong> seleccioná cualquier jugador o equipo en la barra lateral; si aún no está en caché, se descarga solo con una animación de carga.</li>
-                    <li><strong>Modo Puntos:</strong> círculos <span style="color:#27FB6B;">verdes</span> = convertidos, cruces <span style="color:#FC2F00;">rojas</span> = fallados. Pasá el mouse para ver jugada, reloj y distancia.</li>
-                    <li><strong>Mapa de Calor (KDE):</strong> resalta dónde concentra el volumen de tiro.</li>
-                    <li><strong>Zonas vs Liga:</strong> compara el <code>FG%</code> del jugador en cada zona contra el promedio de la muestra (<span style="color:#27FB6B;">verde</span> = sobre promedio, <span style="color:#FC2F00;">rojo</span> = debajo).</li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
-
-    c3, c4 = st.columns(2)
-    with c3:
-        st.markdown(
-            """
-            <div class="nav-card" style="height:auto;min-height:220px;cursor:default;">
-                <span class="nav-tag" style="color:#FC2F00;">MÓDULO 02 · PLAY-BY-PLAY</span>
-                <h4 style="margin:6px 0 8px 0;">⏱️ Centro de Partido</h4>
-                <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
-                    <li><strong>Lead Tracker:</strong> línea de tiempo de la diferencia de puntos (<code>Local - Visitante</code>). Por encima de 0 gana el local; por debajo gana la visita.</li>
-                    <li><strong>Scoring Runs (Parciales):</strong> detecta rachas anotadoras consecutivas (ej. <code>12-2</code> en 2:30 min) que definen el momentum del partido.</li>
-                    <li><strong>Resumen por Cuarto y Clutch:</strong> desglosa anotación por período y filtra automáticamente los últimos 5 minutos apretados.</li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with c4:
-        st.markdown(
-            """
-            <div class="nav-card" style="height:auto;min-height:220px;cursor:default;">
-                <span class="nav-tag" style="color:#FFBA49;">MÓDULO 03 &amp; 04 · COMPARE &amp; ML</span>
-                <h4 style="margin:6px 0 8px 0;">⚔️ Duelo Cara a Cara &amp; 🤖 Laboratorio xFG%</h4>
-                <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
-                    <li><strong>Duelo Cara a Cara:</strong> enfrentá dos jugadores lado a lado en la misma escala de cancha, compará su perfil de tiro (aro, media distancia, triples) y la diferencia de <code>eFG%</code> por zona.</li>
-                    <li><strong>Curva de Calibración:</strong> verifica si las probabilidades predichas (<code>xFG%</code>) coinciden con el acierto real; cuanto más cerca de la diagonal punteada, mejor calibrado está el modelo.</li>
-                    <li><strong>Simulador xFG%:</strong> mové distancia, ángulo, tipo de jugada y clutch para ver cómo cambia la probabilidad esperada de convertir.</li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    modules_grid_html = """
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px;align-items:stretch;margin:8px 0 18px 0;">
+        <div class="nav-card" style="height:100%;min-height:245px;margin-bottom:0;cursor:default;">
+            <span class="nav-tag" style="color:#FFBA49;">PÁGINA PRINCIPAL · HUB</span>
+            <h4 style="margin:6px 0 8px 0;">🏠 Inicio &amp; Exportación de Planillas</h4>
+            <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
+                <li>Muestra el estado de tu base local (jugadores, equipos, tiros y partidos PBP).</li>
+                <li>En el panel <strong>Sincronizar y Exportar</strong> podés elegir cualquier jugador o equipo, guardarlo en SQLite y descargar su <strong>planilla PDF</strong> (con cancha, zonas, rival y log de tiros) o <strong>CSV</strong>.</li>
+                <li>En el caso de equipos, el sistema trae el partido más reciente e indica explícitamente el cruce (<code>VTM @ HTM</code>) en el reporte.</li>
+            </ul>
+        </div>
+        <div class="nav-card" style="height:100%;min-height:245px;margin-bottom:0;cursor:default;">
+            <span class="nav-tag" style="color:#27FB6B;">MÓDULO 01 · SHOT CHART</span>
+            <h4 style="margin:6px 0 8px 0;">🏀 Mapa de Tiros (Auto-Fetch)</h4>
+            <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
+                <li><strong>Descarga automática:</strong> seleccioná cualquier jugador o equipo en la barra lateral; si aún no está en caché, se descarga solo con una animación de carga.</li>
+                <li><strong>Modo Puntos:</strong> círculos <span style="color:#27FB6B;">verdes</span> = convertidos, cruces <span style="color:#FC2F00;">rojas</span> = fallados. Pasá el mouse para ver jugada, reloj y distancia.</li>
+                <li><strong>Mapa de Calor (KDE) y Zonas vs Liga:</strong> muestran volumen de tiro y <code>FG%</code> comparado contra el promedio.</li>
+            </ul>
+        </div>
+        <div class="nav-card" style="height:100%;min-height:245px;margin-bottom:0;cursor:default;">
+            <span class="nav-tag" style="color:#FC2F00;">MÓDULO 02 · PLAY-BY-PLAY</span>
+            <h4 style="margin:6px 0 8px 0;">⏱️ Centro de Partido</h4>
+            <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
+                <li><strong>Lead Tracker:</strong> línea de tiempo de la diferencia de puntos (<code>Local - Visitante</code>). Por encima de 0 gana el local; por debajo gana la visita.</li>
+                <li><strong>Scoring Runs (Parciales):</strong> detecta rachas anotadoras consecutivas (ej. <code>12-2</code> en 2:30 min) que definen el momentum del partido.</li>
+                <li><strong>Resumen por Cuarto y Clutch:</strong> desglosa anotación por período y filtra automáticamente los últimos 5 minutos apretados.</li>
+            </ul>
+        </div>
+        <div class="nav-card" style="height:100%;min-height:245px;margin-bottom:0;cursor:default;">
+            <span class="nav-tag" style="color:#FFBA49;">MÓDULO 03 &amp; 04 · COMPARE &amp; ML</span>
+            <h4 style="margin:6px 0 8px 0;">⚔️ Duelo Cara a Cara &amp; 🤖 Laboratorio xFG%</h4>
+            <ul style="font-size:0.86rem;color:rgba(232,235,247,0.82);padding-left:18px;margin:0;line-height:1.6;">
+                <li><strong>Duelo Cara a Cara:</strong> enfrentá dos jugadores lado a lado en la misma escala de cancha, compará su perfil de tiro y la diferencia de <code>eFG%</code> por zona.</li>
+                <li><strong>Curva de Calibración:</strong> verifica si las probabilidades predichas (<code>xFG%</code>) coinciden con el acierto real; cuanto más cerca de la diagonal, mejor calibrado está el modelo.</li>
+                <li><strong>Simulador xFG%:</strong> ajustá distancia, ángulo, jugada y clutch para ver la probabilidad esperada de convertir.</li>
+            </ul>
+        </div>
+    </div>
+    """
+    st.markdown("\n".join(line.strip() for line in modules_grid_html.splitlines() if line.strip()), unsafe_allow_html=True)
 
     st.info(
         "💡 **Tip de lectura de colores en toda la app:** "

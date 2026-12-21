@@ -9,7 +9,7 @@ from datetime import date
 import matplotlib
 import numpy as np
 import pandas as pd
-from fpdf import FPDF
+from fpdf import Align, FPDF
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -265,17 +265,15 @@ def generate_shots_pdf_bytes(
         pdf.set_text_color(232, 235, 247)
         pdf.cell(card_w - 4, 7, _latin_safe(val), align="C")
 
-    # Shot Chart PNG centered with safe spacing above Zone Splits Table
+    # Shot Chart PNG centered with explicit fixed height (98 mm) so it ends at y=161 mm
     chart_png = render_shot_chart_png(work, title=chart_title)
     chart_stream = io.BytesIO(chart_png)
     chart_y = 63
-    chart_w = 112
-    chart_x = (210 - chart_w) / 2
-    img_info = pdf.image(chart_stream, x=chart_x, y=chart_y, w=chart_w)
-    rendered_h = float(getattr(img_info, "rendered_height", 108.0))
+    chart_h = 98
+    pdf.image(chart_stream, x=Align.C, y=chart_y, h=chart_h)
 
-    # Zone Splits Table positioned dynamically below the chart image
-    zone_y = max(176.0, chart_y + rendered_h + 7.0)
+    # Zone Splits Table with guaranteed 11 mm margin below the chart image
+    zone_y = chart_y + chart_h + 11
     pdf.set_xy(14, zone_y)
     pdf.set_font("Helvetica", "B", 11.5)
     pdf.set_text_color(2, 4, 2)
@@ -321,7 +319,7 @@ def generate_shots_pdf_bytes(
     page2_title = f"Planilla de Lanzamientos · {entity_name} ({season})"
     if single_game:
         page2_title += f" · {single_game}"
-    page2_title += f" — Ultimos {min(len(work), max_shot_rows)} tiros"
+    page2_title += f" - Ultimos {min(len(work), max_shot_rows)} tiros"
     pdf.cell(0, 8, _latin_safe(page2_title))
 
     pdf.set_y(24)

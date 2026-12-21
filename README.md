@@ -1,77 +1,82 @@
-# 🏀 NBA CourtLens — Shot-Chart, Play-by-Play & xFG% Analytics Dashboard
+# 🏀 NBA CourtLens — Dashboard de Shot Charts, Play-by-Play y xFG%
 
-Interactive NBA analytics platform built in Python with **Streamlit**, **Plotly**, **SQLite**, **`nba_api`**, and **scikit-learn**. Designed as a modular, portfolio-ready data engineering & sports analytics application.
+Plataforma interactiva de analítica avanzada de la NBA desarrollada en Python con **Streamlit**, **Plotly**, **SQLite**, **`nba_api`**, **scikit-learn**, **fpdf2** y **Matplotlib**. Diseñada con arquitectura modular, caché local inteligente y estética de estadio de básquet.
 
-## Features
+## Funcionalidades principales
 
-- **🎯 Shot Chart Explorer**: Interactive vector NBA half-court with Made/Missed scatter plots, 2D density contour heatmaps, and zone efficiency bubbles. Filter by quarter, *clutch time* (Q4/OT ≤ 5:00), shot value (2PT/3PT), action category, court zone, and distance.
-- **⏱️ Play-by-Play Game Center**: Minute-by-minute *Lead Tracker* (score margin flow), quarter-by-quarter scoring splits, automated scoring-run detection (≥ +8 net swing), synchronized game shot charts, and a searchable play-by-play event log.
-- **⚔️ Head-to-Head Comparison**: Side-by-side shot charts, KPI deltas (`FG%`, `eFG%`, `PPS`), and zone efficiency bar charts comparing any two NBA players or teams.
-- **🧠 Shot Quality & xFG% Lab**: Cross-validated **Logistic Regression** and **Random Forest** models predicting Expected Field Goal % (`xFG%`) from distance, distance², shot angle, coordinates, action category, zone, period, and clock — plus calibration curves, feature importance, log-odds coefficients, and a *Shot Making Over Expected* (`FG% - xFG%`) leaderboard.
-- **💾 Cache-First Architecture**: Polite `nba_api` wrapper with retry/backoff and normalized **SQLite** storage (`teams`, `players`, `games`, `shots`, `play_by_play`, `sync_log`) so repeated queries load instantaneously from disk.
+- **🏠 Centro de Control y Exportación de Planillas (`Home`)**: Pizarra táctica de entrenador animada (*Horns P&R*), resumen en vivo de la base local, sincronización a demanda con NBA Stats y descarga de **planillas de tiros en PDF** (KPIs, mapa de cancha, desglose por zona, rival/partido y registro de lanzamientos) y **CSV** listo para Excel.
+- **🎯 Mapa de Tiros (`Shot Chart` con Auto-Fetch)**: Media cancha NBA vectorial interactiva con puntos (convertidos/fallados), mapas de calor de densidad 2D (KDE) y eficiencia por zona vs. promedio. Si elegís un jugador o equipo que todavía no está cacheado, se descarga automáticamente con animación de carga. Incluye filtros por cuarto, *Clutch Time* (Q4/OT ≤ 5:00), valor del tiro (2PT/3PT), tipo de jugada, zona y distancia.
+- **⏱️ Centro de Partido (`Play-by-Play`)**: *Lead Tracker* minuto a minuto (evolución de la ventaja), parciales por cuarto, detección automática de rachas anotadoras (*Scoring Runs*), mapa de tiros sincronizado del partido y registro filtrable jugada a jugada.
+- **⚔️ Duelo Cara a Cara (`Head-to-Head`)**: Comparación lado a lado de dos jugadores o equipos sobre la misma escala de cancha, deltas de `FG%`, `eFG%` y `PPS`, y barras comparativas por zona.
+- **🧠 Laboratorio de Shot Quality (`xFG%`)**: Modelos de **Regresión Logística** y **Random Forest** validados por *5-Fold Stratified Cross-Validation* para predecir la probabilidad esperada de acierto (`xFG%`), con curva de calibración, importancia de variables, coeficientes log-odds, simulador interactivo y ranking de *Shot Making Over Expected* (`SMOE = FG% - xFG%`).
+- **⚙️ Arquitectura y 📖 Guía de Uso**: Dos páginas dedicadas dentro de la app que explican el funcionamiento interno (pipeline ETL, SQLite, coordenadas NBA y ML) y un manual práctico con glosario de métricas y casos de scouting.
 
-## Architecture
+## Arquitectura
 
 ```text
-nba_api (NBA Stats) ──▶ Resilient ETL (retry + rate limit) ──▶ SQLite Cache
-                                                                    │
-Streamlit Multipage UI ◀── Plotly Vector Court & PBP ◀── Analytics & xFG% ML
+nba_api (NBA Stats) ──▶ ETL Resiliente (reintentos + sync_log) ──▶ Caché SQLite
+                                                                        │
+UI Streamlit Multipage + PDF ◀── Cancha Vectorial Plotly & PBP ◀── Analítica & ML (xFG%)
 ```
 
-## Project Structure
+## Estructura del proyecto
 
 ```text
 ├── app/
-│   ├── main.py                  # Home & On-Demand NBA Data Sync Hub
-│   ├── ui_helpers.py            # Shared CSS & Streamlit cached loaders
+│   ├── main.py                  # Inicio, pizarra táctica, sync y descarga PDF/CSV
+│   ├── ui_helpers.py            # Tema visual, animaciones CSS y cargadores cacheados
 │   └── pages/
-│       ├── 1_Shot_Chart.py      # Interactive Shot Chart Explorer
-│       ├── 2_Play_by_Play.py    # Play-by-Play Game Center & Lead Tracker
-│       ├── 3_Head_to_Head.py    # Player/Team Head-to-Head Comparison
-│       └── 4_Shot_Quality.py    # xFG% Modeling & Calibration Lab
+│       ├── 1_Shot_Chart.py      # Mapa de Tiros interactivo con auto-fetch
+│       ├── 2_Play_by_Play.py    # Centro de Partido, Lead Tracker y rachas
+│       ├── 3_Head_to_Head.py    # Duelo Cara a Cara entre jugadores o equipos
+│       ├── 4_Shot_Quality.py    # Laboratorio xFG%, calibración y ranking SMOE
+│       ├── 5_Arquitectura.py    # Cómo funciona el sistema por detrás
+│       └── 6_Guia_de_Uso.py     # Guía de uso por módulo y glosario de métricas
 ├── src/
-│   ├── config.py                # Paths, NBA season helpers, featured players
+│   ├── config.py                # Rutas, temporada activa y jugadores destacados
 │   ├── data/
-│   │   ├── db.py                # Normalized SQLite schema & query helpers
-│   │   ├── nba_client.py        # nba_api wrapper (ShotChartDetail, PlayByPlayV3/V2, LeagueGameFinder)
-│   │   └── etl.py               # Cache-first sync orchestration
+│   │   ├── db.py                # Esquema SQLite normalizado y consultas
+│   │   ├── nba_client.py        # Cliente nba_api (ShotChartDetail, PlayByPlayV3, LeagueGameFinder)
+│   │   └── etl.py               # Orquestación cache-first con control de sincronización
 │   ├── analytics/
-│   │   ├── metrics.py           # FG%, 3P%, eFG%, PPS, zone & distance splits
-│   │   ├── pbp_metrics.py       # Lead changes, quarter splits, scoring runs
-│   │   └── xfg_model.py         # Logistic Regression & Random Forest xFG% pipeline
+│   │   ├── metrics.py           # FG%, 3P%, eFG%, PPS, zonas, distancias y Clutch
+│   │   ├── pbp_metrics.py       # Cambios de liderazgo, parciales por cuarto y runs
+│   │   └── xfg_model.py         # Pipeline scikit-learn de Regresión Logística y Random Forest
 │   └── viz/
-│       ├── court.py             # Vector NBA half-court geometry in Plotly
-│       ├── shot_charts.py       # Scatter, density contour, zone bubbles & comparisons
-│       └── pbp_charts.py        # Lead tracker & quarter scoring charts
+│       ├── court.py             # Geometría vectorial reglamentaria de media cancha NBA
+│       ├── shot_charts.py       # Scatter, mapa de calor, zonas y comparativas
+│       ├── pbp_charts.py        # Lead Tracker y anotación por cuarto
+│       └── report_pdf.py        # Generación de reportes PDF (fpdf2 + Matplotlib) y CSV
 ├── scripts/
-│   ├── seed_data.py             # CLI to seed latest NBA season & featured players
-│   └── train_xfg.py             # CLI to train & evaluate xFG% models
+│   ├── seed_data.py             # Script CLI para poblar SQLite con datos reales de la temporada
+│   └── train_xfg.py             # Script CLI para entrenar y evaluar los modelos xFG%
 └── tests/
     ├── test_metrics.py
+    ├── test_report_pdf.py
     └── test_xfg_model.py
 ```
 
-## Quickstart
+## Puesta en marcha rápida
 
 ```bash
-# 1. Create and activate virtual environment
+# 1. Crear y activar el entorno virtual
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 2. Install dependencies
+# 2. Instalar dependencias
 pip install -r requirements.txt
 
-# 3. Seed SQLite with the latest NBA season, featured players, and sample games
+# 3. Poblar SQLite con la temporada vigente, estrellas destacadas y partidos PBP
 python scripts/seed_data.py --games 3
 
-# 4. Train xFG% Shot Quality models
+# 4. Entrenar los modelos de calidad de tiro (xFG%)
 python scripts/train_xfg.py
 
-# 5. Launch the Streamlit dashboard
+# 5. Iniciar el dashboard en Streamlit
 streamlit run app/main.py
 ```
 
-## Running Tests
+## Ejecutar tests
 
 ```bash
 pytest -v
