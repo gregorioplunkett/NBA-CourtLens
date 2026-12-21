@@ -30,7 +30,7 @@ def apply_custom_css() -> None:
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
         :root {
             --gold: #FFBA49;
@@ -191,11 +191,13 @@ def apply_custom_css() -> None:
         }
 
         .hero-title {
-            font-size: 2.35rem;
-            line-height: 1.12;
+            font-family: "Impact", "Anton", "Haettenschweiler", "Arial Narrow Bold", sans-serif !important;
+            font-size: 2.65rem !important;
+            line-height: 1.08;
             margin: 8px 0 12px 0;
-            font-weight: 300;
-            color: #E8EBF7;
+            font-weight: 400 !important;
+            letter-spacing: 0.03em !important;
+            color: #E8EBF7 !important;
         }
 
         .hero-subtitle {
@@ -281,8 +283,11 @@ def apply_custom_css() -> None:
         }
 
         .page-banner h1 {
+            font-family: "Impact", "Anton", "Haettenschweiler", "Arial Narrow Bold", sans-serif !important;
+            font-weight: 400 !important;
+            letter-spacing: 0.03em !important;
             margin: 0 0 6px 0 !important;
-            font-size: 1.85rem !important;
+            font-size: 2.05rem !important;
             color: #E8EBF7 !important;
         }
 
