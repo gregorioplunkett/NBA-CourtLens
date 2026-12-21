@@ -1,0 +1,10 @@
+[project]
+name = "nba-courtlens"
+version = "0.1.0"
+description = "Interactive NBA Shot-Chart, Play-by-Play & Shot Quality (xFG%) Dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
