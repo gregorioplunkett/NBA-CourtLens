@@ -2,6 +2,8 @@
 
 Plataforma interactiva de analítica avanzada de la NBA desarrollada en Python con **Streamlit**, **Plotly**, **SQLite**, **`nba_api`**, **scikit-learn**, **fpdf2** y **Matplotlib**. Diseñada con arquitectura modular, caché local inteligente y estética de estadio de básquet.
 
+Link de deploy: https://nbacourtlens.streamlit.app/ (Debido a limitaciones de la api NBA, en este links solo funciona el sistema con datos cacheados, corriendo local no hay limitaciones).
+
 ## Funcionalidades principales
 
 - **🏠 Centro de Control y Exportación de Planillas (`Home`)**: Pizarra táctica de entrenador animada (*Horns P&R*), resumen en vivo de la base local, sincronización a demanda con NBA Stats y descarga de **planillas de tiros en PDF** (KPIs, mapa de cancha, desglose por zona, rival/partido y registro de lanzamientos) y **CSV** listo para Excel.
