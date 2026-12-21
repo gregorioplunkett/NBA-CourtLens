@@ -87,15 +87,60 @@ def apply_custom_css() -> None:
             transform: translateX(3px);
         }
 
-        /* Animations */
-        @keyframes playDraw {
-            0%   { stroke-dashoffset: 260; opacity: 0.25; }
-            65%  { stroke-dashoffset: 0; opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 0.95; }
+        /* Animations — Coach's dry-erase marker sketching sequence */
+        @keyframes drawStep1 {
+            0%, 2%   { stroke-dashoffset: 100; opacity: 0; }
+            3%       { opacity: 1; }
+            12%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
         }
-
-        @keyframes passDash {
-            to { stroke-dashoffset: -24; }
+        @keyframes drawStep2 {
+            0%, 11%  { stroke-dashoffset: 100; opacity: 0; }
+            12%      { opacity: 1; }
+            19%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep3 {
+            0%, 17%  { stroke-dashoffset: 100; opacity: 0; }
+            18%      { opacity: 1; }
+            25%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep4 {
+            0%, 24%  { stroke-dashoffset: 100; opacity: 0; }
+            25%      { opacity: 1; }
+            34%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep5 {
+            0%, 33%  { stroke-dashoffset: 100; opacity: 0; }
+            34%      { opacity: 1; }
+            41%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep6 {
+            0%, 39%  { stroke-dashoffset: 100; opacity: 0; }
+            40%      { opacity: 1; }
+            47%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep7 {
+            0%, 46%  { stroke-dashoffset: 100; opacity: 0; }
+            47%      { opacity: 1; }
+            55%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep8 {
+            0%, 54%  { stroke-dashoffset: 100; opacity: 0; }
+            55%      { opacity: 1; }
+            68%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes drawStep9 {
+            0%, 66%  { stroke-dashoffset: 100; opacity: 0; }
+            67%      { opacity: 1; }
+            79%, 86% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100%{ stroke-dashoffset: 0; opacity: 0; }
         }
 
         @keyframes pulseGlow {
@@ -106,11 +151,6 @@ def apply_custom_css() -> None:
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(12px); }
             to   { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes cornerPulse {
-            0%, 100% { r: 10; stroke-opacity: 0.9; }
-            50%      { r: 13; stroke-opacity: 0.35; }
         }
 
         @keyframes loadingBounce {
@@ -193,20 +233,21 @@ def apply_custom_css() -> None:
             align-items: center;
         }
 
-        .play-route {
-            stroke-dasharray: 260;
-            stroke-dashoffset: 0;
-            animation: playDraw 3.4s ease-in-out infinite;
+        .marker-stroke {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
-
-        .pass-route {
-            stroke-dasharray: 6 6;
-            animation: passDash 1.4s linear infinite;
-        }
-
-        .corner-ring {
-            animation: cornerPulse 2.2s ease-in-out infinite;
-        }
+        .m-s1 { animation: drawStep1 7.2s ease-out infinite; }
+        .m-s2 { animation: drawStep2 7.2s ease-out infinite; }
+        .m-s3 { animation: drawStep3 7.2s ease-out infinite; }
+        .m-s4 { animation: drawStep4 7.2s ease-out infinite; }
+        .m-s5 { animation: drawStep5 7.2s ease-out infinite; }
+        .m-s6 { animation: drawStep6 7.2s ease-out infinite; }
+        .m-s7 { animation: drawStep7 7.2s ease-out infinite; }
+        .m-s8 { animation: drawStep8 7.2s ease-out infinite; }
+        .m-s9 { animation: drawStep9 7.2s ease-out infinite; }
 
         /* Auto-fetch loading banner */
         .fetch-loader {
@@ -401,7 +442,7 @@ def render_page_banner(title: str, subtitle: str, badge: str | None = None) -> N
 
 
 def render_home_hero(season: str, total_shots: int, total_games: int) -> None:
-    """Render a basketball Coach's Clipboard (X's & O's) hero section."""
+    """Render a basketball Coach's Clipboard hero with dry-erase marker X's & O's sketching."""
     hero_html = f"""
     <div class="court-hero">
         <div class="hero-grid">
@@ -418,49 +459,26 @@ def render_home_hero(season: str, total_shots: int, total_games: int) -> None:
                 </p>
             </div>
             <div class="court-svg-wrap">
-                <svg viewBox="0 0 320 205" width="100%" style="max-width:340px;" aria-label="Pizarra táctica de entrenador X y O">
-                    <defs>
-                        <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFBA49"/>
-                        </marker>
-                        <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#27FB6B"/>
-                        </marker>
-                    </defs>
+                <svg viewBox="0 0 320 205" width="100%" style="max-width:340px;" aria-label="Pizarra de entrenador con trazos de fibrón X y O">
                     <rect x="6" y="14" width="308" height="185" rx="12" fill="#0B0F0C" stroke="rgba(255,186,73,0.45)" stroke-width="1.6"/>
                     <rect x="122" y="4" width="76" height="16" rx="5" fill="#181F1A" stroke="#FFBA49" stroke-width="1.3"/>
                     <circle cx="160" cy="12" r="2.5" fill="#FFBA49"/>
-                    <rect x="20" y="28" width="280" height="160" fill="none" stroke="rgba(232,235,247,0.38)" stroke-width="1.2"/>
-                    <rect x="116" y="28" width="88" height="72" fill="rgba(255,186,73,0.09)" stroke="rgba(255,186,73,0.55)" stroke-width="1.2"/>
-                    <circle cx="160" cy="100" r="24" fill="none" stroke="rgba(255,186,73,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
-                    <path d="M 38 28 L 38 78 A 122 108 0 0 0 282 78 L 282 28" fill="none" stroke="rgba(232,235,247,0.55)" stroke-width="1.4"/>
-                    <line x1="144" y1="36" x2="176" y2="36" stroke="#E8EBF7" stroke-width="2.2"/>
-                    <circle cx="160" cy="43" r="5.5" fill="none" stroke="#FC2F00" stroke-width="2"/>
-                    <line x1="138" y1="126" x2="150" y2="112" stroke="#FFBA49" stroke-width="1.8"/>
-                    <line x1="144" y1="107" x2="156" y2="117" stroke="#FFBA49" stroke-width="2.2"/>
-                    <path d="M 164 166 C 142 150, 126 122, 146 92" fill="none" stroke="#FFBA49" stroke-width="2" marker-end="url(#arrowGold)" class="play-route"/>
-                    <path d="M 134 128 Q 146 92 156 64" fill="none" stroke="rgba(232,235,247,0.75)" stroke-width="1.6" marker-end="url(#arrowGold)" class="play-route"/>
-                    <path d="M 150 88 L 266 56" fill="none" stroke="#27FB6B" stroke-width="1.9" marker-end="url(#arrowGreen)" class="pass-route"/>
-                    <g stroke="#FC2F00" stroke-width="2" stroke-linecap="round">
-                        <line x1="154" y1="140" x2="164" y2="150"/><line x1="164" y1="140" x2="154" y2="150"/>
-                        <line x1="126" y1="100" x2="136" y2="110"/><line x1="136" y1="100" x2="126" y2="110"/>
-                        <line x1="216" y1="74" x2="226" y2="84"/><line x1="226" y1="74" x2="216" y2="84"/>
-                        <line x1="76" y1="86" x2="86" y2="96"/><line x1="86" y1="86" x2="76" y2="96"/>
-                    </g>
-                    <g font-family="Gotham, Montserrat, sans-serif" font-size="9" font-weight="600" text-anchor="middle">
-                        <circle cx="166" cy="170" r="8.5" fill="#020402" stroke="#FFBA49" stroke-width="2"/>
-                        <text x="166" y="173" fill="#FFBA49">1</text>
-                        <circle cx="132" cy="130" r="8.5" fill="#020402" stroke="#E8EBF7" stroke-width="1.8"/>
-                        <text x="132" y="133" fill="#E8EBF7">5</text>
-                        <circle cx="52" cy="108" r="8.5" fill="#020402" stroke="#E8EBF7" stroke-width="1.8"/>
-                        <text x="52" y="111" fill="#E8EBF7">4</text>
-                        <circle cx="30" cy="54" r="8.5" fill="#020402" stroke="#E8EBF7" stroke-width="1.8"/>
-                        <text x="30" y="57" fill="#E8EBF7">3</text>
-                        <circle cx="282" cy="52" r="11" fill="none" stroke="#27FB6B" stroke-width="1.4" class="corner-ring"/>
-                        <circle cx="282" cy="52" r="8.5" fill="#27FB6B" stroke="#020402" stroke-width="1.6"/>
-                        <text x="282" y="55" fill="#020402">2</text>
-                    </g>
-                    <text x="28" y="182" fill="rgba(255,186,73,0.78)" font-size="8.5" font-family="Gotham, Montserrat, sans-serif" letter-spacing="1.2">COACH BOARD · HORNS P&amp;R</text>
+                    <rect x="20" y="28" width="280" height="160" fill="none" stroke="rgba(232,235,247,0.28)" stroke-width="1.1"/>
+                    <rect x="116" y="28" width="88" height="72" fill="rgba(255,186,73,0.06)" stroke="rgba(255,186,73,0.40)" stroke-width="1.1"/>
+                    <circle cx="160" cy="100" r="24" fill="none" stroke="rgba(255,186,73,0.34)" stroke-width="1.0" stroke-dasharray="4 4"/>
+                    <path d="M 38 28 L 38 78 A 122 108 0 0 0 282 78 L 282 28" fill="none" stroke="rgba(232,235,247,0.40)" stroke-width="1.2"/>
+                    <line x1="144" y1="36" x2="176" y2="36" stroke="#E8EBF7" stroke-width="2.0"/>
+                    <circle cx="160" cy="43" r="5.2" fill="none" stroke="#FC2F00" stroke-width="1.8"/>
+                    <circle cx="158" cy="158" r="10.5" fill="none" stroke="#27FB6B" stroke-width="2.6" pathLength="100" class="marker-stroke m-s1"/>
+                    <line x1="120" y1="118" x2="136" y2="134" stroke="#FC2F00" stroke-width="2.6" pathLength="100" class="marker-stroke m-s2"/>
+                    <line x1="136" y1="118" x2="120" y2="134" stroke="#FC2F00" stroke-width="2.6" pathLength="100" class="marker-stroke m-s3"/>
+                    <circle cx="248" cy="112" r="10.5" fill="none" stroke="#27FB6B" stroke-width="2.6" pathLength="100" class="marker-stroke m-s4"/>
+                    <line x1="204" y1="74" x2="220" y2="90" stroke="#FC2F00" stroke-width="2.6" pathLength="100" class="marker-stroke m-s5"/>
+                    <line x1="220" y1="74" x2="204" y2="90" stroke="#FC2F00" stroke-width="2.6" pathLength="100" class="marker-stroke m-s6"/>
+                    <circle cx="72" cy="86" r="10.5" fill="none" stroke="#27FB6B" stroke-width="2.6" pathLength="100" class="marker-stroke m-s7"/>
+                    <path d="M 164 144 C 174 114, 152 96, 134 74 M 130 84 L 134 74 L 144 77" fill="none" stroke="#FFBA49" stroke-width="2.5" pathLength="100" class="marker-stroke m-s8"/>
+                    <path d="M 236 105 C 216 90, 198 68, 178 58 M 188 55 L 178 58 L 184 67" fill="none" stroke="#E8EBF7" stroke-width="2.3" pathLength="100" class="marker-stroke m-s9"/>
+                    <text x="28" y="182" fill="rgba(255,186,73,0.72)" font-size="8.5" font-family="Gotham, Montserrat, sans-serif" letter-spacing="1.2">COACH BOARD · X &amp; O</text>
                 </svg>
             </div>
         </div>
