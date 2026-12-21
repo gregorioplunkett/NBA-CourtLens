@@ -478,7 +478,6 @@ def render_home_hero(season: str, total_shots: int, total_games: int) -> None:
                     <circle cx="72" cy="86" r="10.5" fill="none" stroke="#27FB6B" stroke-width="2.6" pathLength="100" class="marker-stroke m-s7"/>
                     <path d="M 164 144 C 174 114, 152 96, 134 74 M 130 84 L 134 74 L 144 77" fill="none" stroke="#FFBA49" stroke-width="2.5" pathLength="100" class="marker-stroke m-s8"/>
                     <path d="M 236 105 C 216 90, 198 68, 178 58 M 188 55 L 178 58 L 184 67" fill="none" stroke="#E8EBF7" stroke-width="2.3" pathLength="100" class="marker-stroke m-s9"/>
-                    <text x="28" y="182" fill="rgba(255,186,73,0.72)" font-size="8.5" font-family="Gotham, Montserrat, sans-serif" letter-spacing="1.2">COACH BOARD · X &amp; O</text>
                 </svg>
             </div>
         </div>
